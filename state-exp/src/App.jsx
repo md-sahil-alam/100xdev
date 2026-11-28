@@ -1,6 +1,7 @@
 import { useState, createContext } from "react"
 import "./App.css"
 import { useContext } from "react"
+import { Children } from "react";
 
 // function App(){
 //   return<>
@@ -13,19 +14,45 @@ import { useContext } from "react"
 //context api
 
 // step 1 define the context
-const BulbContext = createContext()
-function App(){
-    const [bulbOn,setBulbOn] = useState(true)
-  return<>
-    <div>
-      {/* step 2 */}
-      {/* provide the context */}
-      <BulbContext.Provider value={{
+// const BulbContext = createContext()
+// function App(){
+//     const [bulbOn,setBulbOn] = useState(true)
+//   return<>
+//     <div>
+//       {/* step 2 */}
+//       {/* provide the context */}
+//       <BulbContext.Provider value={{
+//           bulbOn:bulbOn,
+//           setBulbOn:setBulbOn
+//       }} >
+//         <LightBulb/>
+//       </BulbContext.Provider>
+//     </div>
+//   </>
+// }
+
+
+//custom bulb provider
+const BulbContext = createContext();
+function BulbProvider({children}){
+  const [bulbOn,setBulbOn] = useState(true);
+
+    return <BulbContext.Provider value={{
           bulbOn:bulbOn,
           setBulbOn:setBulbOn
       }} >
+
+        {children}
+
+    </BulbContext.Provider>
+}
+
+function App(){ 
+  return<>
+    <div>
+      <BulbProvider>
         <LightBulb/>
-      </BulbContext.Provider>
+      </BulbProvider>
     </div>
   </>
 }
@@ -48,7 +75,7 @@ function LightBulb(){
   return<>
     <div>
       <BulbState  />
-      <ToggeleBulbState />
+      <ToggleBulbState />
     </div>
   </>
 }
@@ -68,6 +95,8 @@ function LightBulb(){
 // }
 
 function BulbState(){
+  //step 3
+  //consume the context
   const {bulbOn}=useContext(BulbContext);
   return <>
     <div>
@@ -92,16 +121,18 @@ function BulbState(){
 //   </>
 // }
 
-function ToggeleBulbState(){
-  const { bulbOn ,setBulbOn}= useContext(BulbContext)
-  function toggele(){
+function ToggleBulbState() {
+  const { bulbOn,setBulbOn } = useContext(BulbContext);
+
+  function toggle() {
     setBulbOn(!bulbOn)
   }
-  return<>
+
+  return (
     <div>
-      <button onClick={toggele} >Toggele</button>
+      <button onClick={toggle}>Toggle</button>
     </div>
-  </>
+  );
 }
 
 export default App;
