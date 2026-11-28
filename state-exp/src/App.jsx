@@ -3,6 +3,7 @@ import "./App.css"
 import { useContext } from "react"
 import { Children } from "react";
 
+// v1
 // function App(){
 //   return<>
 //     <div>
@@ -11,6 +12,7 @@ import { Children } from "react";
 //   </>
 // }
 
+//v2
 //context api
 
 // step 1 define the context
@@ -31,7 +33,7 @@ import { Children } from "react";
 //   </>
 // }
 
-
+//v3
 //custom bulb provider
 const BulbContext = createContext();
 function BulbProvider({children}){
