@@ -25,6 +25,7 @@ function Layout(){
     <Link to="/neet/online-coatching-class-11">class 11th</Link>|
     <Link to="/neet/online-coatching-class-12">class 12th</Link>|
   </div>
+  
   <div style={{height:"80vh",  textAlign:"center"}}>
     <Outlet/>
   </div>
