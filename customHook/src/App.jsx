@@ -16,6 +16,17 @@ function useCounter(){
 
 
 function App(){
+  return(
+  <div>
+    <Counter/>
+  </div>
+
+  )
+
+}
+
+// component
+function Counter (){
 const {count , increase} = useCounter();
   return(<>
     <button onClick={increase} >count + </button>
